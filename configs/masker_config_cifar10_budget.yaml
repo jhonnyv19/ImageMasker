@@ -1,0 +1,57 @@
+# Fixed-k selection: exactly ceil(rate * N) patches are retained, with a
+# straight-through estimator. mean_reg and entropy_reg are 0 because k is fixed by the
+# selection rule, so both terms would only add gradient through the surrogate.
+
+seed_everything: 42
+
+compile: true
+compile_kwargs:
+  fullgraph: true
+  mode: "default"
+
+trainer:
+  enable_model_summary: true
+  num_sanity_val_steps: 0
+  precision: "16-mixed"
+  accelerator: auto
+  devices: 1
+  max_epochs: 30
+  logger:
+    class_path: lightning.pytorch.loggers.WandbLogger
+    init_args:
+      project: image-masker
+      mode: online
+      group: masker-cifar10-budget
+      job_type: train
+      tags: [masker, cifar10, patch2, hard-budget]
+  check_val_every_n_epoch: 1
+  log_every_n_steps: 10
+  gradient_clip_val: .05
+
+model:
+  class_path: src.lit_models.LitMaskingModel
+  init_args:
+    lr: 1.5e-4
+    weight_decay: 0.05
+    mean_reg: 0.0
+    entropy_reg: 0.0
+    patch_size: 2
+    image_size: 32
+    embed_dim: 192
+    num_layers: 2
+    num_heads: 4
+    mae_checkpoint_path: weights/mae-cifar10.ckpt
+    log_interval: 100
+    use_gumbel_softmax: false
+    tau_config: null
+    rate: 0.117
+    gate_encoder: false
+    estimator: norm_sigmoid
+
+data:
+  class_path: src.datasets.CIFAR10Data
+  init_args:
+    data_dir: /scratch/jhonnyv19/data/
+    batch_size: 512
+    train_workers: 6
+    val_workers: 2

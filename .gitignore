@@ -1,0 +1,7 @@
+.lit/
+.scratch/
+wandb/
+slurm_checkpoints/
+slurm.*.out
+slurm.*.err
+__pycache__/

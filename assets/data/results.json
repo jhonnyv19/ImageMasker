@@ -1,0 +1,46 @@
+{
+  "_note": "Every value re-derived from checkpoints via analysis/analyze_budgeted.py, analysis/eval_random_selection.py and analysis/control_mask_shuffle.py. CIFAR-10, patch 2, MAE encoder frozen. See docs/CONCLUSION.md.",
+  "rate_0.0625": {
+    "k": 16,
+    "random_ungated": 0.021494690049439668,
+    "random_gated": 0.023568336137880883,
+    "stratified_ungated": {
+      "seeds": [0.01787568973377347, 0.0175840568728745, 0.017896098271012306],
+      "dispersion": [1.1228696933592048, 1.1218178950633018, 1.1043133343450995]
+    },
+    "stratified_gated": {
+      "seeds": [0.02085991557687521, 0.020864932611584664, 0.020889657735824584],
+      "dispersion": [1.1895031156853404, 1.2211111813761337, 1.1931317636237444]
+    },
+    "topk": {"val_mse": 0.026828036177903414, "dispersion": 0.5749817151043406},
+    "stratified_block8_per4": {"val_mse": 0.02334722988307476, "dispersion": 0.5967881499162251}
+  },
+  "rate_0.125": {
+    "k": 32,
+    "random_ungated": 0.010844398895278573,
+    "stratified_ungated": {
+      "seeds": [0.010825226316228509, 0.010839315457269549, 0.010759506560862064],
+      "dispersion": [0.8042448426610155, 0.7999990645031914, 0.8020734700304142]
+    },
+    "topk": {"val_mse": 0.018216715101152657, "dispersion": 0.6933775869004057}
+  },
+  "ordering_invariance_0.0625": {
+    "_note": "Same three selection rules under three different conditions. Metrics differ in scale, so compare within a row only.",
+    "frozen_decoder_mse":  {"stratified": 0.017785, "random": 0.021495, "topk": 0.026828, "metric": "composite MSE"},
+    "adapted_decoder_mse": {"stratified": 0.006487, "random": 0.007620, "topk": 0.009767, "metric": "composite MSE"},
+    "lpips":               {"stratified": 0.054282, "random": 0.064681, "topk": 0.068596, "metric": "LPIPS"}
+  },
+  "shuffle_control_0.0625": {
+    "_note": "Learned masks permuted across images: same spatial statistics, content alignment destroyed.",
+    "uniform_random": 0.02154571786522865,
+    "shuffled_learned": 0.019929555524140597,
+    "learned": 0.01787568973377347
+  },
+  "estimators_rate_0.117": {
+    "_note": "Global top-k at k=30. All three lose to random (0.011683) - fixing the estimator is necessary but not sufficient.",
+    "sigmoid":      {"val_mse": 0.028313389420509337, "mask_varies_across_images": 0.00012623838847503066},
+    "norm_sigmoid": {"val_mse": 0.018801059480756520, "mask_varies_across_images": 0.8786256909370422},
+    "seams":        {"val_mse": 0.019156857859343290, "mask_varies_across_images": 0.9239784479141235},
+    "random":       {"val_mse": 0.011682724844043453}
+  }
+}
